@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  testes:
+    name: Testes (net10.0)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Preparar o .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restaurar e rodar os testes
+        run: dotnet test tests/ToDo2.Core.Tests/ToDo2.Core.Tests.csproj --configuration Release --verbosity normal
+
+  build-windows:
+    name: Build MAUI (Windows)
+    runs-on: windows-latest
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Preparar o .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Instalar o workload do MAUI para Windows
+        run: dotnet workload install maui-windows
+
+      - name: Compilar o aplicativo
+        run: dotnet build src/ToDo2/ToDo2.csproj -f net10.0-windows10.0.19041.0 --configuration Release
