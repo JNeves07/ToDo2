@@ -7,7 +7,7 @@
     Title="ToDo2">
 
     <ShellContent
-        Title="Home"
+        Title="Tarefas"
         ContentTemplate="{DataTemplate local:MainPage}"
         Route="MainPage" />
 
