@@ -1,5 +1,7 @@
 # ToDo2
 
+> **Evolução do projeto:** a ideia deste aplicativo foi levada para o módulo **Agenda** do [**Nebula**](https://github.com/JNeves07/Nebula), a plataforma acadêmica modular em .NET 10. O Nebula reimplementa o domínio do zero; este repositório permanece como registro do experimento original.
+
 [![CI](https://github.com/JNeves07/ToDo2/actions/workflows/ci.yml/badge.svg)](https://github.com/JNeves07/ToDo2/actions/workflows/ci.yml)
 ![.NET](https://img.shields.io/badge/.NET-10.0-512BD4)
 ![.NET MAUI](https://img.shields.io/badge/.NET%20MAUI-10-512BD4)
